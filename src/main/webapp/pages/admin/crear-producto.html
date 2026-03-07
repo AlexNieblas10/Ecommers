@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Producto</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="top-bar">
+            <nav>
+                <a href="../perfil.html">Perfil</a> |
+                <a href="../login.html">Cerrar Sesión</a>
+            </nav>
+        </div>
+
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="../../index.html">Inicio</a></li>
+                    <li><a href="../catalogo.html">Catálogo de Productos</a></li>
+                    <li><a href="../carrito.html">Carrito de Compras</a></li>
+                    <li><a href="../pedidos.html">Gestión de Pedidos</a></li>
+                    <li><a href="dashboard.html">Administrador</a></li>
+                    <li><a href="../login.html">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <h1>Crear Producto</h1>
+
+            <form action="productos.html" method="POST">
+                <div class="form-group">
+                    <label for="nombre">Nombre del Producto:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="precio">Precio:</label>
+                    <input type="number" id="precio" name="precio" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="stock">Cantidad en Stock:</label>
+                    <input type="number" id="stock" name="stock" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción:</label>
+                    <textarea id="descripcion" name="descripcion" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label></label>
+                    <button type="submit" style="background-color: #90ee90;">Añadir Producto</button>
+                    <button type="button" onclick="location.href='productos.html'">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            Aplicaciones Web – Unidad 2
+        </div>
+    </div>
+</body>
+</html>

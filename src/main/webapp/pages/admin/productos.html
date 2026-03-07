@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos Administrador</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="top-bar">
+            <nav>
+                <a href="../perfil.html">Perfil</a> |
+                <a href="../login.html">Cerrar Sesión</a>
+            </nav>
+        </div>
+
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="../../index.html">Inicio</a></li>
+                    <li><a href="../catalogo.html">Catálogo de Productos</a></li>
+                    <li><a href="../carrito.html">Carrito de Compras</a></li>
+                    <li><a href="../pedidos.html">Gestión de Pedidos</a></li>
+                    <li><a href="dashboard.html">Administrador</a></li>
+                    <li><a href="../login.html">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1 style="margin-bottom: 0;">Catálogo de Productos Administrador</h1>
+                <button onclick="location.href='crear-producto.html'" style="background-color: #90ee90;">+ Crear Producto</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre del Producto</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Laptop Profesional Pro</td>
+                        <td>$1,299.00</td>
+                        <td>
+                            <button onclick="location.href='editar-producto.html'">Editar</button>
+                            <button>Eliminar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Audífonos Inalámbricos</td>
+                        <td>$199.00</td>
+                        <td>
+                            <button onclick="location.href='editar-producto.html'">Editar</button>
+                            <button>Eliminar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Smartwatch Serie 5</td>
+                        <td>$349.00</td>
+                        <td>
+                            <button onclick="location.href='editar-producto.html'">Editar</button>
+                            <button>Eliminar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Teclado Mecánico</td>
+                        <td>$89.50</td>
+                        <td>
+                            <button onclick="location.href='editar-producto.html'">Editar</button>
+                            <button>Eliminar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            Aplicaciones Web – Unidad 2
+        </div>
+    </div>
+</body>
+</html>

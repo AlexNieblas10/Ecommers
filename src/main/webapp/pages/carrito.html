@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="top-bar">
+            <nav>
+                <a href="perfil.html">Perfil</a> |
+                <a href="login.html">Cerrar Sesión</a>
+            </nav>
+        </div>
+
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo de Productos</a></li>
+                    <li><a href="carrito.html">Carrito de Compras</a></li>
+                    <li><a href="pedidos.html">Gestión de Pedidos</a></li>
+                    <li><a href="admin/dashboard.html">Administrador</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <h1>Carrito de Compras</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre del Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Laptop Genérica</td>
+                        <td>$899.00</td>
+                        <td>1</td>
+                        <td><button>Eliminar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Audífonos con Cable</td>
+                        <td>$25.00</td>
+                        <td>2</td>
+                        <td><button>Eliminar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Cable USB-C</td>
+                        <td>$10.00</td>
+                        <td>1</td>
+                        <td><button>Eliminar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cart-total">
+                Costo Total: $959.00
+            </div>
+
+            <div class="mt-20">
+                <button onclick="location.href='proceso-compra.html'" style="background-color: #90ee90;">Pagar</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            Aplicaciones Web – Unidad 2
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="top-bar">
+            <nav>
+                <a href="perfil.html">Perfil</a> |
+                <a href="login.html">Cerrar Sesión</a>
+            </nav>
+        </div>
+
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo de Productos</a></li>
+                    <li><a href="carrito.html">Carrito de Compras</a></li>
+                    <li><a href="pedidos.html">Gestión de Pedidos</a></li>
+                    <li><a href="admin/dashboard.html">Administrador</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <h1>Catálogo de Productos</h1>
+
+            <div class="filter-section">
+                <label for="buscar">Buscar:</label>
+                <input type="text" id="buscar" name="buscar" placeholder="Ingrese palabra clave..." style="width: 300px;">
+
+                <label for="precio" style="margin-left: 20px;">Precio:</label>
+                <input type="number" id="precio" name="precio" placeholder="0.00" style="width: 120px;">
+
+                <label style="margin-left: 10px;">
+                    <input type="radio" name="filtro_precio" value="menor">
+                    precio menor que
+                </label>
+                <label>
+                    <input type="radio" name="filtro_precio" value="mayor">
+                    precio mayor que
+                </label>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Detalles</th>
+                        <th>Agregar al Carrito</th>
+                        <th>Dejar Reseña</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Laptop Genérica</td>
+                        <td>$899.00</td>
+                        <td><a href="detalle-producto.html">Ver</a></td>
+                        <td><button>Agregar</button></td>
+                        <td><button onclick="location.href='crear-resena.html'">Reseña</button></td>
+                    </tr>
+                    <tr>
+                        <td>Smartphone Estándar</td>
+                        <td>$499.00</td>
+                        <td><a href="detalle-producto.html">Ver</a></td>
+                        <td><button>Agregar</button></td>
+                        <td><button onclick="location.href='crear-resena.html'">Reseña</button></td>
+                    </tr>
+                    <tr>
+                        <td>Audífonos con Cable</td>
+                        <td>$25.00</td>
+                        <td><a href="detalle-producto.html">Ver</a></td>
+                        <td><button>Agregar</button></td>
+                        <td><button onclick="location.href='crear-resena.html'">Reseña</button></td>
+                    </tr>
+                    <tr>
+                        <td>Cable USB-C</td>
+                        <td>$10.00</td>
+                        <td><a href="detalle-producto.html">Ver</a></td>
+                        <td><button>Agregar</button></td>
+                        <td><button onclick="location.href='crear-resena.html'">Reseña</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            Aplicaciones Web – Unidad 2
+        </div>
+    </div>
+</body>
+</html>

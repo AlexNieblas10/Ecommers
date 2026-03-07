@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso de Compra</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="page-container">
+        <div class="top-bar">
+            <nav>
+                <a href="perfil.html">Perfil</a> |
+                <a href="login.html">Cerrar Sesión</a>
+            </nav>
+        </div>
+
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo de Productos</a></li>
+                    <li><a href="carrito.html">Carrito de Compras</a></li>
+                    <li><a href="pedidos.html">Gestión de Pedidos</a></li>
+                    <li><a href="admin/dashboard.html">Administrador</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <h1>Proceso de Compra</h1>
+
+            <h2>Dirección de Entrega</h2>
+            <div class="info-box">
+                <p>Av. Principal #123, Col. Centro, Tijuana, BC, 22000</p>
+            </div>
+
+            <h2>Resumen del Pedido</h2>
+            <table style="width: 600px;">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Laptop Genérica</td>
+                        <td>1</td>
+                        <td>$899.00</td>
+                    </tr>
+                    <tr>
+                        <td>Audífonos con Cable</td>
+                        <td>2</td>
+                        <td>$50.00</td>
+                    </tr>
+                    <tr>
+                        <td>Cable USB-C</td>
+                        <td>1</td>
+                        <td>$10.00</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Total</strong></td>
+                        <td><strong>$959.00</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Opciones de Pago</h2>
+            <form action="confirmacion-compra.html" method="POST">
+                <div style="margin-bottom: 15px;">
+                    <label>
+                        <input type="radio" name="metodo_pago" value="tarjeta" checked>
+                        Tarjeta de Crédito
+                    </label>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label>
+                        <input type="radio" name="metodo_pago" value="paypal">
+                        PayPal
+                    </label>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label>
+                        <input type="radio" name="metodo_pago" value="transferencia">
+                        Transferencia Bancaria
+                    </label>
+                </div>
+
+                <div class="mt-20">
+                    <button type="submit" style="background-color: #90ee90;">Generar Pedido</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            Aplicaciones Web – Unidad 2
+        </div>
+    </div>
+</body>
+</html>
