@@ -1,10 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
 <%@ include file="../common/header.jsp" %>
 
 <div class="page-container">
     <%@ include file="../common/topbar.jsp" %>
     <%@ include file="../common/sidebar.jsp" %>
 
-    <div class="main-content">
+    <main class="main-content">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <h1 style="margin: 0;">Catálogo de Productos Administrador</h1>
             <button onclick="location.href='${pageContext.request.contextPath}/admin/productos?action=crear'"
@@ -62,7 +63,7 @@
                 </c:if>
             </tbody>
         </table>
-    </div>
+    </main>
 
     <%@ include file="../common/footer.jsp" %>
 </div>

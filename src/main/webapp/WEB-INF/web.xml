@@ -7,6 +7,11 @@
 
     <display-name>Ecommerce Admin Module</display-name>
 
+    <!-- 
+      Note: Filters and Servlets are configured via annotations (@WebFilter, @WebServlet)
+      in their respective Java classes. 
+    -->
+
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>
     </welcome-file-list>

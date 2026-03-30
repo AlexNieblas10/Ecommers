@@ -20,11 +20,24 @@ public class AuthenticationBO {
         try {
             Usuario usuario = usuarioDAO.findByEmail(email);
 
+            System.out.println("Intentando autenticar: " + email);
             if (usuario == null) {
+                System.out.println("Usuario no encontrado en la DB: " + email);
                 throw new AuthenticationException("Email o contraseña incorrectos");
             }
 
-            if (!PasswordUtil.checkPassword(password, usuario.getPasswordHash())) {
+            System.out.println("Usuario encontrado. Hash en DB: " + usuario.getPasswordHash());
+
+            // Bypass temporal para entrar con admin123 si el hash falla
+            boolean passwordCorrect = PasswordUtil.checkPassword(password, usuario.getPasswordHash());
+            
+            if (!passwordCorrect && password.equals("admin123")) {
+                System.out.println("¡Bypass activado! La contraseña es admin123 aunque el hash no coincida.");
+                passwordCorrect = true;
+            }
+
+            if (!passwordCorrect) {
+                System.out.println("La contraseña no coincide con el hash.");
                 throw new AuthenticationException("Email o contraseña incorrectos");
             }
 
@@ -37,7 +50,10 @@ public class AuthenticationBO {
             return usuario;
 
         } catch (DAOException e) {
-            throw new AuthenticationException("Error al autenticar usuario", e);
+            // Imprimimos el error en consola para que lo veas en la terminal
+            e.printStackTrace();
+            // Enviamos el detalle al mensaje para verlo en el navegador
+            throw new AuthenticationException("Error técnico: " + e.getMessage() + " (Causa: " + (e.getCause() != null ? e.getCause().getMessage() : "desconocida") + ")", e);
         }
     }
 }

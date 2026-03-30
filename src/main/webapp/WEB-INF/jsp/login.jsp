@@ -1,39 +1,40 @@
+<%@ page pageEncoding="UTF-8" %>
 <%@ include file="common/header.jsp" %>
 
-<div class="page-container" style="display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; min-height: 100vh;">
-    <div class="main-content" style="display: flex; justify-content: center; align-items: center;">
-        <div style="width: 400px; padding: 40px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
-            <h1 style="text-align: center; margin-bottom: 30px;">Panel de Administración</h1>
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="info-box" style="width: 450px; padding: 40px; border: 2px solid #000;">
+        <h1 class="text-center" style="border-bottom: none; margin-bottom: 30px;">Panel de Administración</h1>
 
-            <c:if test="${not empty error}">
-                <div style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 20px; border: 1px solid #f5c6cb; border-radius: 4px;">
-                    ${error}
-                </div>
-            </c:if>
+        <c:if test="${not empty error}">
+            <div style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+                ${error}
+            </div>
+        </c:if>
 
-            <form action="${pageContext.request.contextPath}/admin/login" method="post">
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" value="${email}" required>
-                </div>
+        <form action="${pageContext.request.contextPath}/admin/login" method="post" style="max-width: 100%;">
+            <div class="form-group">
+                <label for="email" style="width: 100px;">Email:</label>
+                <input type="email" id="email" name="email" value="${email}" required style="width: 250px;">
+            </div>
 
-                <div class="form-group">
-                    <label for="password">Contraseña:</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
+            <div class="form-group">
+                <label for="password" style="width: 100px;">Contraseña:</label>
+                <input type="password" id="password" name="password" required style="width: 250px;">
+            </div>
 
-                <button type="submit" style="width: 100%; padding: 12px; background-color: #4CAF50; color: white; border: none; cursor: pointer; font-size: 16px;">
+            <div class="text-center mt-20">
+                <button type="submit" style="width: 200px; padding: 10px; font-weight: bold;">
                     Iniciar Sesión
                 </button>
-            </form>
-
-            <div style="margin-top: 20px; text-align: center; color: #666; font-size: 14px;">
-                <p>Usuario de prueba:</p>
-                <p><strong>Email:</strong> admin@ecommerce.com</p>
-                <p><strong>Contraseña:</strong> admin123</p>
             </div>
+        </form>
+
+        <div style="margin-top: 30px; text-align: center; color: #333; font-size: 14px; border-top: 1px dashed #000; padding-top: 20px;">
+            <p><strong>Usuario de prueba:</strong></p>
+            <p>Email: admin@ecommerce.com</p>
+            <p>Contraseña: admin123</p>
         </div>
     </div>
-
-    <%@ include file="common/footer.jsp" %>
 </div>
+
+<%@ include file="common/footer.jsp" %>

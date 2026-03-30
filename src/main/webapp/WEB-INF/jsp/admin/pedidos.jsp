@@ -1,10 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
 <%@ include file="../common/header.jsp" %>
 
 <div class="page-container">
     <%@ include file="../common/topbar.jsp" %>
     <%@ include file="../common/sidebar.jsp" %>
 
-    <div class="main-content">
+    <main class="main-content">
         <h1>Gestión de Pedidos</h1>
 
         <c:if test="${not empty param.mensaje}">
@@ -61,7 +62,7 @@
                 </c:if>
             </tbody>
         </table>
-    </div>
+    </main>
 
     <%@ include file="../common/footer.jsp" %>
 </div>
