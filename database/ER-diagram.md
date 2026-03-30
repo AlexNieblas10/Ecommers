@@ -1,24 +1,25 @@
-# Diagrama Entidad-Relación - Sistema Ecommerce
+# Modelo Entidad-Relación - eCommerce Admin
+## Avance 3 - Unidad III
 
-## Diagrama Visual (Mermaid)
+Este diagrama representa la estructura de la base de datos `ecommerce_db` utilizada en el proyecto.
 
 ```mermaid
 erDiagram
     USUARIOS ||--o{ PEDIDOS : "realiza"
     USUARIOS ||--o{ RESENAS : "escribe"
-    PEDIDOS ||--|{ PEDIDO_ITEMS : "contiene"
-    PRODUCTOS ||--o{ PEDIDO_ITEMS : "incluido en"
-    PRODUCTOS ||--o{ RESENAS : "tiene"
+    PRODUCTOS ||--o{ PEDIDO_ITEMS : "incluido_en"
+    PRODUCTOS ||--o{ RESENAS : "recibe"
+    PEDIDOS ||--o{ PEDIDO_ITEMS : "contiene"
 
     USUARIOS {
         int id_usuario PK
         string nombre
         string email UK
         string password_hash
-        enum rol
-        enum estado
+        string rol "ADMIN, CLIENTE"
+        string estado "ACTIVO, BLOQUEADO"
         string telefono
-        text direccion
+        string direccion
         timestamp fecha_registro
         timestamp ultimo_acceso
     }
@@ -39,12 +40,11 @@ erDiagram
         int id_pedido PK
         int id_usuario FK
         string numero_pedido UK
-        enum estado
+        string estado "PENDIENTE, ENVIADO, ENTREGADO, CANCELADO"
         decimal total
-        text direccion_envio
+        string direccion_envio
         string metodo_pago
         timestamp fecha_pedido
-        timestamp fecha_actualizacion
     }
 
     PEDIDO_ITEMS {
@@ -60,49 +60,15 @@ erDiagram
         int id_resena PK
         int id_usuario FK
         int id_producto FK
-        int calificacion
+        int calificacion "1-5"
         text comentario
         timestamp fecha_creacion
     }
 ```
 
-## Descripción de Entidades
-
-### USUARIOS
-- Almacena información de usuarios del sistema (administradores y clientes)
-- Rol: ADMIN o CLIENTE
-- Estado: ACTIVO, INACTIVO, BLOQUEADO
-- Relaciones: 1:N con PEDIDOS y RESENAS
-
-### PRODUCTOS
-- Catálogo de productos disponibles para venta
-- Incluye precio, stock e información descriptiva
-- Relaciones: 1:N con PEDIDO_ITEMS y RESENAS
-
-### PEDIDOS
-- Órdenes de compra realizadas por usuarios
-- Estados: PENDIENTE, ENVIADO, ENTREGADO, CANCELADO
-- Relaciones: N:1 con USUARIOS, 1:N con PEDIDO_ITEMS
-
-### PEDIDO_ITEMS
-- Tabla intermedia que implementa relación N:N entre PEDIDOS y PRODUCTOS
-- Almacena cantidad y precio al momento de la compra
-
-### RESENAS
-- Calificaciones y comentarios sobre productos
-- Calificación: 1-5 estrellas
-- Relaciones: N:1 con USUARIOS y PRODUCTOS
-
-## Cardinalidades
-
-- Un USUARIO puede realizar muchos PEDIDOS (1:N)
-- Un USUARIO puede escribir muchas RESENAS (1:N)
-- Un PEDIDO contiene muchos PEDIDO_ITEMS (1:N)
-- Un PRODUCTO puede estar en muchos PEDIDO_ITEMS (1:N)
-- Un PRODUCTO puede tener muchas RESENAS (1:N)
-- PEDIDOS y PRODUCTOS tienen relación N:N a través de PEDIDO_ITEMS
-
-## Integridad Referencial
-
-- ON DELETE CASCADE: Si se elimina un usuario o pedido, se eliminan sus registros dependientes
-- ON DELETE RESTRICT: No se puede eliminar un producto si está en pedidos activos
+### Explicación de Relaciones:
+1.  **USUARIOS - PEDIDOS (1:N)**: Un usuario puede realizar múltiples pedidos, pero cada pedido pertenece a un solo usuario.
+2.  **USUARIOS - RESENAS (1:N)**: Un usuario puede escribir muchas reseñas.
+3.  **PRODUCTOS - RESENAS (1:N)**: Un producto puede recibir múltiples reseñas de diferentes usuarios.
+4.  **PEDIDOS - PEDIDO_ITEMS (1:N)**: Un pedido contiene una o más líneas de detalle (items).
+5.  **PRODUCTOS - PEDIDO_ITEMS (1:N)**: Un producto puede aparecer en múltiples líneas de detalle de diferentes pedidos.
